@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cartoon Animation</title>
+
+<style>
+  body {
+    background: #eef3ff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .scene {
+    display: flex;
+    gap: 180px;
+    position: relative;
+  }
+
+  /* ---------------- MOM (standing) ---------------- */
+  .mom {
+    position: relative;
+    width: 120px;
+    height: 300px;
+    animation: momShake 0.35s infinite;
+  }
+
+  /* Head */
+  .mom .head {
+    width: 70px;
+    height: 70px;
+    background: #ffd7c2;
+    border-radius: 50%;
+    border: 3px solid #000;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Face */
+  .mom .eye {
+    width: 8px;
+    height: 8px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 25px;
+  }
+  .mom .eye.left { left: 18px; }
+  .mom .eye.right { right: 18px; }
+
+  .mom .mouth {
+    width: 30px;
+    height: 3px;
+    background: red;
+    border-radius: 2px;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Body */
+  .mom .body {
+    width: 40px;
+    height: 130px;
+    background: #ff5c5c;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  /* Arms */
+  .mom .arm {
+    width: 80px;
+    height: 8px;
+    background: black;
+    position: absolute;
+    top: 120px;
+  }
+
+  .mom .arm.left { left: -60px; }
+  .mom .arm.right { right: -60px; }
+
+  /* Legs */
+  .mom .leg {
+    width: 10px;
+    height: 80px;
+    background: black;
+    position: absolute;
+    bottom: 0;
+  }
+  .mom .leg.left { left: 40px; }
+  .mom .leg.right { right: 40px; }
+
+  @keyframes momShake {
+    0%   { transform: translateX(-3px); }
+    50%  { transform: translateX(3px); }
+    100% { transform: translateX(-3px); }
+  }
+
+
+  /* ---------------- CHILD (sitting) ---------------- */
+  .child {
+    position: relative;
+    width: 120px;
+    height: 250px;
+    animation: kidShake 0.8s infinite;
+  }
+
+  /* Head */
+  .child .head {
+    width: 65px;
+    height: 65px;
+    background: #ffd7c2;
+    border-radius: 50%;
+    border: 3px solid #000;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Face */
+  .child .eye {
+    width: 7px;
+    height: 7px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 25px;
+  }
+  .child .eye.left { left: 17px; }
+  .child .eye.right { right: 17px; }
+
+  .child .mouth {
+    width: 20px;
+    height: 3px;
+    background: black;
+    border-radius: 2px;
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Body */
+  .child .body {
+    width: 35px;
+    height: 90px;
+    background: #6fa3ff;
+    margin: 0 auto;
+    border-radius: 12px;
+  }
+
+  /* Legs (sitting) */
+  .child .leg {
+    width: 50px;
+    height: 10px;
+    background: black;
+    position: absolute;
+    bottom: 40px;
+  }
+  .child .leg.left { left: -10px; }
+  .child .leg.right { right: -10px; }
+
+  /* Chair */
+  .child .chair {
+    width: 100px;
+    height: 12px;
+    background: #555;
+    position: absolute;
+    bottom: 25px;
+    left: 10px;
+  }
+
+  @keyframes kidShake {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(5px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Anger symbol */
+  .anger {
+    position: absolute;
+    left: 20px;
+    top: -30px;
+    width: 45px;
+    height: 45px;
+    background: red;
+    border-radius: 10px;
+    animation: bounce 0.7s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-22px); }
+  }
+
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <!-- MOM -->
+  <div class="mom">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="body"></div>
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+  </div>
+
+  <!-- ANGER -->
+  <div class="anger"></div>
+
+  <!-- CHILD -->
+  <div class="child">
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="mouth"></div>
+    </div>
+    <div class="body"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+    <div class="chair"></div>
+  </div>
+
+</div>
+</body>
+</html>
